@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO & Google Search Tags -->
+  <title>ClothesNow — Multi-Brand Fashion Showcase by Vaishvik Shibu</title>
+  <meta name="description" content="Explore iconic fashion collections from Adidas, Puma, Zudio, Nike, Zara, Uniqlo, H&M, and Gucci in one free lookbook showcase curated by Vaishvik Shibu.">
+  <meta name="keywords" content="ClothesNow, clothes showcase, fashion lookbook, Adidas, Puma, Zudio, Nike, Zara, Uniqlo, H&M, Gucci, Vaishvik Shibu">
+  <meta name="author" content="Vaishvik Shibu">
+  <link rel="canonical" href="https://clothesnow.github.io/">
+
+  <!-- Open Graph (for WhatsApp, Instagram, X link previews) -->
+  <meta property="og:title" content="ClothesNow — Global Fashion Showcase">
+  <meta property="og:description" content="Every iconic clothing brand in one distraction-free showcase. Curated by Vaishvik Shibu.">
+  <meta property="og:url" content="https://clothesnow.github.io/">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0b0c;
+      color: #f4f4f5;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Sticky Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 5%;
+      background: rgba(11, 11, 12, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    nav a {
+      margin-left: 1.75rem;
+      text-decoration: none;
+      color: #a1a1aa;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Dramatic Full-Width Hero */
+    .hero {
+      min-height: 68vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8.5rem 5% 3.5rem;
+      background: radial-gradient(circle at 50% 20%, #27272a 0%, #0b0b0c 72%);
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #a1a1aa;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      max-width: 860px;
+      margin-bottom: 1.25rem;
+    }
+    .hero p {
+      color: #a1a1aa;
+      max-width: 560px;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Live Brand Search */
+    .search-wrap {
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 1.75rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .search-input::placeholder {
+      color: #71717a;
+    }
+    .search-input:focus {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      max-width: 900px;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #e4e4e7;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #ffffff;
+      color: #0b0b0c;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Lookbook Grid */
+    .grid {
+      max-width: 1320px;
+      margin: 2rem auto 5rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+    .card {
+      position: relative;
+      height: 430px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .card:hover img {
+      transform: scale(1.08);
+    }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.6rem;
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #d4d4d8;
+      margin-bottom: 0.35rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+    .card-link {
+      font-size: 0.8rem;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: border-color 0.3s;
+    }
+    .card-link:hover {
+      border-color: #ffffff;
+    }
+
+    /* Owner / Curator Spotlight Section */
+    .owner-section {
+      max-width: 1040px;
+      margin: 0 auto 5rem;
+      padding: 0 5%;
+    }
+    .owner-card {
+      background: linear-gradient(135deg, #18181b 0%, #111113 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .owner-monogram {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3f3f46, #18181b);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+    }
+    .owner-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #a1a1aa;
+      margin-bottom: 0.5rem;
+    }
+    .owner-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+    .owner-bio {
+      color: #d4d4d8;
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin-bottom: 1.5rem;
+    }
+    .owner-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+    .stat span {
+      font-size: 0.78rem;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.75rem 5%;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #71717a;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+    footer strong {
+      color: #e4e4e7;
+    }
+
+    @media (max-width: 680px) {
+      .owner-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      .owner-monogram {
+        margin: 0 auto;
+      }
+      .owner-stats {
+        justify-content: center;
+      }
+      nav a {
+        margin-left: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ClothesNow</div>
+    <nav>
+      <a href="#collections">Lookbook</a>
+      <a href="#owner">Curator</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-eyebrow">Curated Global Fashion Showcase</span>
+      <h1>Every Iconic Brand. One Endless Lookbook.</h1>
+      <p>From global streetwear to luxury classics and everyday favorites—discover standout fashion collections in one place.</p>
+
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search brands or styles (e.g. Adidas, Puma, Zudio)...">
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-brand="all">All Brands</button>
+        <button class="filter-btn" data-brand="adidas">Adidas</button>
+        <button class="filter-btn" data-brand="puma">Puma</button>
+        <button class="filter-btn" data-brand="zudio">Zudio</button>
+        <button class="filter-btn" data-brand="nike">Nike</button>
+        <button class="filter-btn" data-brand="zara">Zara</button>
+        <button class="filter-btn" data-brand="uniqlo">Uniqlo</button>
+        <button class="filter-btn" data-brand="hm">H&amp;M</button>
+        <button class="filter-btn" data-brand="gucci">Gucci</button>
+      </div>
+    </section>
+
+    <section class="grid" id="collections">
+      <article class="card" data-brand="adidas" data-keywords="adidas originals streetwear sneakers sport">
+        <img src="https://images.unsplash.com/photo-1518002171953-a080ee817e1f?auto=format&fit=crop&w=800&q=80" alt="Adidas streetwear collection">
+        <div class="card-overlay">
+          <span class="brand-tag">Adidas</span>
+          <h2 class="card-title">Originals Street Series</h2>
+          <a class="card-link" href="https://www.adidas.co.in" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="puma" data-keywords="puma athletic streetwear casual jacket">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Puma casual streetwear">
+        <div class="card-overlay">
+          <span class="brand-tag">Puma</span>
+          <h2 class="card-title">Velocity Casual Edit</h2>
+          <a class="card-link" href="https://in.puma.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="zudio" data-keywords="zudio everyday trendy budget youth fashion">
+        <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=800&q=80" alt="Zudio everyday fashion">
+        <div class="card-overlay">
+          <span class="brand-tag">Zudio</span>
+          <h2 class="card-title">Everyday Trend Drop</h2>
+          <a class="card-link" href="https://www.zudio.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="nike" data-keywords="nike urban streetwear hoodie sneakers">
+        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=80" alt="Nike urban streetwear look">
+        <div class="card-overlay">
+          <span class="brand-tag">Nike</span>
+          <h2 class="card-title">Urban Streetwear</h2>
+          <a class="card-link" href="https://www.nike.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="zara" data-keywords="zara editorial autumn coats minimalist">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Zara editorial fashion">
+        <div class="card-overlay">
+          <span class="brand-tag">Zara</span>
+          <h2 class="card-title">Autumn Editorial</h2>
+          <a class="card-link" href="https://www.zara.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="uniqlo" data-keywords="uniqlo minimalist essentials basics">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Uniqlo minimalist essentials">
+        <div class="card-overlay">
+          <span class="brand-tag">Uniqlo</span>
+          <h2 class="card-title">Minimalist Essentials</h2>
+          <a class="card-link" href="https://www.uniqlo.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="hm" data-keywords="hm h&m modern tailoring chic">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="H&M modern tailoring">
+        <div class="card-overlay">
+          <span class="brand-tag">H&amp;M</span>
+          <h2 class="card-title">Modern Tailoring</h2>
+          <a class="card-link" href="https://www2.hm.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+
+      <article class="card" data-brand="gucci" data-keywords="gucci luxury runway high fashion designer">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80" alt="Gucci luxury collection">
+        <div class="card-overlay">
+          <span class="brand-tag">Gucci</span>
+          <h2 class="card-title">Runway Luxury Archive</h2>
+          <a class="card-link" href="https://www.gucci.com" target="_blank" rel="noopener">Explore Brand →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="owner-section" id="owner">
+      <div class="owner-card">
+        <div class="owner-monogram">VS</div>
+        <div>
+          <div class="owner-label">Founder &amp; Curator</div>
+          <h2 class="owner-name">Vaishvik Shibu</h2>
+          <p class="owner-bio">
+            Created with a simple vision: bring the world's most inspiring clothing brands together in one distraction-free showcase. No sales, no clutter—just pure style discovery curated by Vaishvik Shibu for fashion lovers who want to explore iconic looks side by side.
+          </p>
+          <div class="owner-stats">
+            <div class="stat">
+              <strong>8+</strong>
+              <span>Featured Brands</span>
+            </div>
+            <div class="stat">
+              <strong>Showcase Only</strong>
+              <span>No Stock / Pure Style</span>
+            </div>
+            <div class="stat">
+              <strong>Vaishvik Shibu</strong>
+              <span>Creator &amp; Owner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    CLOTHESNOW — CURATED BY <strong>VAISHVIK SHIBU</strong> &middot; INDEPENDENT MULTI-BRAND FASHION SHOWCASE
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const searchInput = document.getElementById('searchInput');
+    let activeBrand = 'all';
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase().trim();
+
+      cards.forEach(card => {
+        const matchesBrand = activeBrand === 'all' || card.dataset.brand === activeBrand;
+        const text = (card.dataset.brand + ' ' + card.dataset.keywords + ' ' + card.innerText).toLowerCase();
+        const matchesSearch = !query || text.includes(query);
+
+        card.style.display = (matchesBrand && matchesSearch) ? 'block' : 'none';
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeBrand = btn.dataset.brand;
+        filterCards();
+      });
+    });
+
+    searchInput.addEventListener('input', filterCards);
+  </script>
+</body>
+</html>
